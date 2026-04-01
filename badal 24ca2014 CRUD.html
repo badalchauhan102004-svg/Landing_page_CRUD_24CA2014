@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<!-- saved from url=(0058)file:///C:/Users/student/Desktop/badal%20bca%20ai/api.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <title>CRUD App Final</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      padding: 30px;
+    }
+
+```
+.container {
+  width: 750px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+h2 { text-align: center; }
+
+input {
+  width: 48%;
+  padding: 10px;
+  margin: 5px 1%;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+button {
+  padding: 8px 12px;
+  margin: 5px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.add-btn { background: #28a745; color: white; }
+.update-btn { background: #007bff; color: white; }
+.cancel-btn { background: #6c757d; color: white; }
+.edit-btn { background: #ffc107; }
+.delete-btn { background: #dc3545; color: white; }
+.view-btn { background: #17a2b8; color: white; }
+
+table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  text-align: center;
+}
+
+th {
+  background: #007bff;
+  color: white;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  width: 320px;
+}
+
+.close-btn {
+  background: red;
+  color: white;
+  float: right;
+}
+```
+
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>CRUD App (API)</h2>
+
+  <input type="text" id="name" placeholder="Enter Name">
+  <input type="email" id="email" placeholder="Enter Email">
+
+  <br>
+
+<button class="add-btn" id="addBtn" onclick="addUser()" style="display: inline-block;">Add</button> <button class="update-btn" id="updateBtn" onclick="updateUser()" style="display: none;">Update</button> <button class="cancel-btn" id="cancelBtn" onclick="cancelUpdate()" style="display: none;">Cancel</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="userTable">
+        <tr>
+          <td>Leanne Graham</td>
+          <td>Sincere@april.biz</td>
+          <td>
+            <button class="view-btn" onclick="viewUser(0)">View</button>
+            <button class="edit-btn" onclick="editUser(0)">Edit</button>
+            <button class="delete-btn" onclick="deleteUser(0)">Delete</button>
+          </td>
+        </tr>
+      
+        <tr>
+          <td>Ervin Howell</td>
+          <td>Shanna@melissa.tv</td>
+          <td>
+            <button class="view-btn" onclick="viewUser(1)">View</button>
+            <button class="edit-btn" onclick="editUser(1)">Edit</button>
+            <button class="delete-btn" onclick="deleteUser(1)">Delete</button>
+          </td>
+        </tr>
+      
+        <tr>
+          <td>Clementine Bauch</td>
+          <td>Nathan@yesenia.net</td>
+          <td>
+            <button class="view-btn" onclick="viewUser(2)">View</button>
+            <button class="edit-btn" onclick="editUser(2)">Edit</button>
+            <button class="delete-btn" onclick="deleteUser(2)">Delete</button>
+          </td>
+        </tr>
+      
+        <tr>
+          <td>Patricia Lebsack</td>
+          <td>Julianne.OConner@kory.org</td>
+          <td>
+            <button class="view-btn" onclick="viewUser(3)">View</button>
+            <button class="edit-btn" onclick="editUser(3)">Edit</button>
+            <button class="delete-btn" onclick="deleteUser(3)">Delete</button>
+          </td>
+        </tr>
+      
+        <tr>
+          <td>Chelsey Dietrich</td>
+          <td>Lucio_Hettinger@annie.ca</td>
+          <td>
+            <button class="view-btn" onclick="viewUser(4)">View</button>
+            <button class="edit-btn" onclick="editUser(4)">Edit</button>
+            <button class="delete-btn" onclick="deleteUser(4)">Delete</button>
+          </td>
+        </tr>
+      
+        <tr>
+          <td>Mrs. Dennis Schulist</td>
+          <td>Karley_Dach@jasper.info</td>
+          <td>
+            <button class="view-btn" onclick="viewUser(5)">View</button>
+            <button class="edit-btn" onclick="editUser(5)">Edit</button>
+            <button class="delete-btn" onclick="deleteUser(5)">Delete</button>
+          </td>
+        </tr>
+      
+        <tr>
+          <td>Kurtis Weissnat</td>
+          <td>Telly.Hoeger@billy.biz</td>
+          <td>
+            <button class="view-btn" onclick="viewUser(6)">View</button>
+            <button class="edit-btn" onclick="editUser(6)">Edit</button>
+            <button class="delete-btn" onclick="deleteUser(6)">Delete</button>
+          </td>
+        </tr>
+      
+        <tr>
+          <td>Nicholas Runolfsdottir V</td>
+          <td>Sherwood@rosamond.me</td>
+          <td>
+            <button class="view-btn" onclick="viewUser(7)">View</button>
+            <button class="edit-btn" onclick="editUser(7)">Edit</button>
+            <button class="delete-btn" onclick="deleteUser(7)">Delete</button>
+          </td>
+        </tr>
+      
+        <tr>
+          <td>Glenna Reichert</td>
+          <td>Chaim_McDermott@dana.io</td>
+          <td>
+            <button class="view-btn" onclick="viewUser(8)">View</button>
+            <button class="edit-btn" onclick="editUser(8)">Edit</button>
+            <button class="delete-btn" onclick="deleteUser(8)">Delete</button>
+          </td>
+        </tr>
+      
+        <tr>
+          <td>Clementina DuBuque</td>
+          <td>Rey.Padberg@karina.biz</td>
+          <td>
+            <button class="view-btn" onclick="viewUser(9)">View</button>
+            <button class="edit-btn" onclick="editUser(9)">Edit</button>
+            <button class="delete-btn" onclick="deleteUser(9)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+  </table>
+</div>
+
+<!-- View Modal -->
+
+<div class="modal" id="viewModal">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal()">Close</button>
+    <h3>User Details</h3>
+    <p><b>Name:</b> <span id="viewName"></span></p>
+    <p><b>Email:</b> <span id="viewEmail"></span></p>
+    <p><b>Phone:</b> <span id="viewPhone"></span></p>
+    <p><b>Website:</b> <span id="viewWebsite"></span></p>
+  </div>
+</div>
+
+<script>
+  const API_URL = "https://jsonplaceholder.typicode.com/users";
+
+  let users = [];
+  let editIndex = null;
+
+  // Load users
+  async function fetchUsers() {
+    try {
+      const res = await fetch(API_URL);
+      users = await res.json();
+      renderUsers();
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  // Display users
+  function renderUsers() {
+    const table = document.getElementById("userTable");
+    table.innerHTML = "";
+
+    users.forEach((user, index) => {
+      table.innerHTML += `
+        <tr>
+          <td>${user.name}</td>
+          <td>${user.email}</td>
+          <td>
+            <button class="view-btn" onclick="viewUser(${index})">View</button>
+            <button class="edit-btn" onclick="editUser(${index})">Edit</button>
+            <button class="delete-btn" onclick="deleteUser(${index})">Delete</button>
+          </td>
+        </tr>
+      `;
+    });
+  }
+
+  // View user
+  function viewUser(index) {
+    const user = users[index];
+
+    document.getElementById("viewName").innerText = user.name;
+    document.getElementById("viewEmail").innerText = user.email;
+    document.getElementById("viewPhone").innerText = user.phone || "N/A";
+    document.getElementById("viewWebsite").innerText = user.website || "N/A";
+
+    document.getElementById("viewModal").style.display = "flex";
+  }
+
+  function closeModal() {
+    document.getElementById("viewModal").style.display = "none";
+  }
+
+  // Add user
+  async function addUser() {
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+
+    if (!name || !email) {
+      alert("Please fill all fields");
+      return;
+    }
+
+    const newUser = { name, email };
+
+    try {
+      await fetch(API_URL, {
+        method: "POST",
+        body: JSON.stringify(newUser),
+        headers: { "Content-Type": "application/json" }
+      });
+
+      users.push(newUser);
+      renderUsers();
+      clearForm();
+
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  // Edit user
+  function editUser(index) {
+    document.getElementById("name").value = users[index].name;
+    document.getElementById("email").value = users[index].email;
+
+    editIndex = index;
+
+    document.getElementById("addBtn").style.display = "none";
+    document.getElementById("updateBtn").style.display = "inline-block";
+    document.getElementById("cancelBtn").style.display = "inline-block";
+  }
+
+  // Update user
+  async function updateUser() {
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+
+    const updatedUser = { ...users[editIndex], name, email };
+
+    try {
+      await fetch(`${API_URL}/${updatedUser.id}`, {
+        method: "PUT",
+        body: JSON.stringify(updatedUser),
+        headers: { "Content-Type": "application/json" }
+      });
+
+      users[editIndex] = updatedUser;
+      renderUsers();
+      cancelUpdate();
+
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  // Cancel update
+  function cancelUpdate() {
+    editIndex = null;
+    clearForm();
+
+    document.getElementById("addBtn").style.display = "inline-block";
+    document.getElementById("updateBtn").style.display = "none";
+    document.getElementById("cancelBtn").style.display = "none";
+  }
+
+  // Delete user
+  async function deleteUser(index) {
+    const user = users[index];
+
+    if (confirm("Are you sure?")) {
+      try {
+        await fetch(`${API_URL}/${user.id}`, {
+          method: "DELETE"
+        });
+
+        users.splice(index, 1);
+        renderUsers();
+
+      } catch (err) {
+        console.error(err);
+      }
+    }
+  }
+
+  function clearForm() {
+    document.getElementById("name").value = "";
+    document.getElementById("email").value = "";
+  }
+
+  fetchUsers();
+</script>
+
+
+
+</body></html>
